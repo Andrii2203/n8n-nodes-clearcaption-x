@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-clearcaption-x",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n node: X (Twitter) tweets by search, account timeline or reply thread without the X API. No duplicates, dates that work.",
   "keywords": [
     "n8n-community-node-package",
