@@ -1,0 +1,52 @@
+{
+  "name": "n8n-nodes-clearcaption-x",
+  "version": "0.1.0",
+  "description": "n8n node: X (Twitter) tweets by search, account timeline or reply thread without the X API. No duplicates, dates that work.",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "twitter",
+    "x",
+    "tweets",
+    "twitter-scraper",
+    "social-media",
+    "apify"
+  ],
+  "license": "MIT",
+  "homepage": "https://apify.com/clearcaption/x-tweet-scraper-complete",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Andrii2203/n8n-nodes-clearcaption-x.git"
+  },
+  "main": "index.js",
+  "files": [
+    "dist",
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/ClearCaptionXApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/ClearCaptionX/ClearCaptionX.node.js"
+    ]
+  },
+  "author": {
+    "name": "ClearCaption",
+    "url": "https://github.com/Andrii2203"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').cpSync('icons','dist/icons',{recursive:true})\"",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "n8n-workflow": "*",
+    "typescript": "^5.6.0"
+  }
+}
