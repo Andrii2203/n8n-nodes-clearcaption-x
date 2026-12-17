@@ -1,6 +1,6 @@
 # n8n-nodes-clearcaption-x
 
-n8n community node: **X (Twitter) tweets without the X API** — search, account timelines and reply threads. Runs [Tweet Scraper for X](https://apify.com/clearcaption/x-tweet-scraper-complete) on Apify: no X developer account, no cookies; duplicates removed before charging, `since` / `until` work, an empty search costs $0.
+n8n community node: **X (Twitter) data without the X API** — tweets, people (followers, profiles, retweeters), trends, Lists and Communities. Runs [Tweet Scraper for X](https://apify.com/clearcaption/x-tweet-scraper-complete) on Apify: no X developer account, no cookies; duplicates removed before charging, `since` / `until` work, an empty search costs $0.
 
 ## Install
 Settings → Community Nodes → Install → `n8n-nodes-clearcaption-x`
@@ -12,12 +12,43 @@ Apify API token (free account: https://console.apify.com/sign-up → Settings �
 - **Search Tweets** — X search queries (advanced operators allowed), Latest or Top
 - **Get Account Tweets** — timelines of one or more handles
 - **Get Replies** — direct replies and nested reply threads of tweet IDs
+- **Get Other Data** — Lists, Communities, quotes, retweeters, threads, trends, people search or any X link: choose the source in Additional Fields
 
-Common fields: Max Tweets (default 100), Since / Until (YYYY-MM-DD). One output item per tweet: `text`, `createdAt`, `author`, like / retweet / reply / view counts, `media`, `url`.
+**Additional Fields** holds the other filters and options of the actor (followers of an account, minimum likes, random sample, translation, columns). The table shows the actor's field names; in the node they have readable titles.
+
+<!-- factory:can -->
+| You have | Fill in | You get |
+|---|---|---|
+| Words, hashtags, X operators | `searchTerms` | Tweets, newest first; continues past the point where X stops a search |
+| Accounts | `twitterHandles` | The account's own tweets, retweets and replies (`excludeReplies: true` for no replies) |
+| A tweet | `startUrls` with its link | The tweet **and** its comments, with nested threads |
+| A tweet, comments only | `conversationIds` | Comments; `maxDepth: 1` for direct replies only, `excludeOriginalAuthor` without the author |
+| Tweet IDs | `tweetIds` | Exactly these tweets |
+| A tweet that people share | `quoteTweetIds`, `retweeterTweetIds` | Quote tweets; the people who retweeted |
+| First tweet of a thread | `threadTweetIds` | The thread |
+| X List, Community | `listIds`, `communityIds` | Tweets of the List or Community |
+| Accounts, and you need people | `relations: ["followers"]` | Followers; also `following`, `verified_followers`, `profile`, `about`, List and Community members |
+| A topic, and you need people | `userSearchTerms` | Accounts that match, with bio, followers, links and emails written in the bio |
+| A country | `trendCountries` | About 50 current trends |
+| Nothing, or words | `mode: "topTweets"`, `topMetric`, `topWindow` | Top tweets of the last day, week or month, every collected tweet in order with its `rank` |
+| Words, and you need a fair sample | `searchTerms` + `randomSample: true` | Tweets from random moments between `start` and `end`, not only the newest |
+| Two lists of accounts | `followCheckSources`, `followCheckTargets` | One row per pair: does the source follow the target, and the target follow the source back |
+| Tweets in many languages | `translateTo: "en"` (any language code) | `translatedText` on every tweet written in another language |
+
+**Any X link works in `startUrls`:** tweet, profile, `/media`, `/followers`, `/following`, search, hashtag, List, Community, trending.
+<!-- /factory -->
+
+Common fields: Max Rows (default 100), Since / Until (YYYY-MM-DD). One output item per tweet: `text`, `createdAt`, `author`, like / retweet / reply / view counts, `media`, `url`.
 
 The node waits up to 5 minutes per execution; for thousands of tweets start an async run with the Apify node. Usable as an AI Agent tool.
 
 ## Price
-$0.20 per 1,000 unique tweets, billed by Apify; no subscription.
+<!-- factory:price -->
+**$0.20 per 1,000 rows** ($0.0002 per unique row saved: a tweet, a person, a trend). You pay only for unique rows that pass your filters: duplicates, tweets outside your dates, skipped targets and empty searches cost $0. Set *Max cost per run* to cap spending.
+
+**Two extras, from 26 December 2026, are priced on their own, only when you use them:** a follow check (`followCheckSources`) is **$1.20 per 1,000 pairs** ($0.0012 per pair; accounts that do not exist are free), and translation (`translateTo`) adds **$0.15 per 1,000 translated tweets** (tweets already in your language are not translated and not charged).
+
+**Free plan limit:** up to 10 data requests per run. One request returns about 20 tweets, so a search gives about 200; filters, several targets or thin results can use the requests up sooner. The run keeps what it saved and says so in its status. Any paid Apify plan has no such limit.
+<!-- /factory -->
 
 MIT. Python client: [clearcaption-x-tweets](https://github.com/Andrii2203/clearcaption-x-tweets) · JS: [clearcaption-x-js](https://github.com/Andrii2203/clearcaption-x-js)

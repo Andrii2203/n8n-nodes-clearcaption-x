@@ -1,6 +1,7 @@
 import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
+import { actorFields } from './ActorFields';
 
-// X (Twitter) tweets by search, account or replies without the X API (runs on Apify, $0.20 per 1,000 tweets).
+// X (Twitter) tweets, people and trends without the X API (runs on Apify, $0.20 per 1,000 rows).
 // The synchronous Apify endpoint waits up to 5 minutes: keep Max Tweets moderate (hundreds) per execution.
 const ACTOR_URL = '/acts/clearcaption~x-tweet-scraper-complete/run-sync-get-dataset-items';
 const list = '={{ $value.split(",").map(s => s.trim()).filter(Boolean) }}';
@@ -14,7 +15,7 @@ export class ClearCaptionX implements INodeType {
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{ $parameter["operation"] }}',
-		description: 'Get X (Twitter) tweets by search, account timeline or reply thread, without the X API',
+		description: 'Get X (Twitter) tweets, followers, profiles, Lists, Communities and trends, without the X API',
 		defaults: { name: 'ClearCaption X' },
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],
@@ -35,6 +36,7 @@ export class ClearCaptionX implements INodeType {
 					{ name: 'Search Tweets', value: 'search', action: 'Search tweets', routing: req },
 					{ name: 'Get Account Tweets', value: 'user', action: 'Get account tweets', routing: req },
 					{ name: 'Get Replies', value: 'replies', action: 'Get replies of a tweet', routing: req },
+					{ name: 'Get Other Data', value: 'other', action: 'Get lists communities quotes retweeters or trends', description: 'Choose the source in Additional Fields: Lists, Communities, quotes, retweeters, threads, trends, people search, links', routing: req },
 				],
 			},
 			{
@@ -83,7 +85,7 @@ export class ClearCaptionX implements INodeType {
 				routing: { send: { type: 'body', property: 'conversationIds', value: list } },
 			},
 			{
-				displayName: 'Max Tweets',
+				displayName: 'Max Rows',
 				name: 'maxItems',
 				type: 'number',
 				default: 100,
@@ -103,6 +105,14 @@ export class ClearCaptionX implements INodeType {
 				type: 'string',
 				default: '',
 				routing: { send: { type: 'body', property: 'until', value: '={{ $value || undefined }}' } },
+			},
+			{
+				displayName: 'Additional Fields',
+				name: 'additionalFields',
+				type: 'collection',
+				placeholder: 'Add Field',
+				default: {},
+				options: actorFields,
 			},
 		],
 	};
