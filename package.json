@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-clearcaption-x",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "n8n node: X (Twitter) tweets, replies, followers, profiles, Lists, Communities and trends without the X API. No duplicates, dates that work.",
   "keywords": [
     "n8n-community-node-package",

@@ -48,7 +48,7 @@ The node waits up to 5 minutes per execution; for thousands of tweets start an a
 
 **Two extras, from 26 December 2026, are priced on their own, only when you use them:** a follow check (`followCheckSources`) is **$1.20 per 1,000 pairs** ($0.0012 per pair; accounts that do not exist are free), and translation (`translateTo`) adds **$0.15 per 1,000 translated tweets** (tweets already in your language are not translated and not charged).
 
-**Free plan limit:** up to 10 data requests per run. One request returns about 20 tweets, so a search gives about 200; filters, several targets or thin results can use the requests up sooner. The run keeps what it saved and says so in its status. Any paid Apify plan has no such limit.
+**Free plan limit:** up to 450 rows per calendar month (UTC), and no more than 45 data requests per month, 10 per run. One request returns about 20 tweets; strict filters, several targets or searches that find little can use up the requests before the 450 rows. The run keeps what it saved, and its status shows how much you have used or the date the limit resets. Any paid Apify plan has no such limit.
 <!-- /factory -->
 
 MIT. Python client: [clearcaption-x-tweets](https://github.com/Andrii2203/clearcaption-x-tweets) · JS: [clearcaption-x-js](https://github.com/Andrii2203/clearcaption-x-js)
